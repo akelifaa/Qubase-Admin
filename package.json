@@ -1,0 +1,12 @@
+{
+  "name": "qubase-v1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "QuBase V1 — Database-first operational system",
+  "scripts": {
+    "dev": "vercel dev",
+    "deploy": "vercel --prod"
+  },
+  "dependencies": {},
+  "devDependencies": {}
+}
