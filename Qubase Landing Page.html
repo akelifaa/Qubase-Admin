@@ -1,0 +1,1243 @@
+<!--
+==============================================
+QUBASE LANDING PAGE — IMAGE GUIDE FOR LEUL
+==============================================
+To swap any image, replace the file in the images/ folder
+keeping the EXACT same filename:
+  images/hero.jpg → hero section (3 packs together)
+  images/icon.png → Q logo mark in nav
+  images/pack-300.jpg → 300g pack card photo
+  images/pack-500.jpg → 500g pack card photo
+  images/pack-750.jpg → 750g pack card photo
+  images/pack-qr.jpg → QR section (use a photo showing the QR code on pack)
+To wire the backend:
+  Search for: YOUR_RAILWAY_URL
+  Replace with: your live Railway URL
+==============================================
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuBase — Chop Time, Not Onions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&family=Noto+Sans+Ethiopic:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- ==================== POSTHOG ANALYTICS ==================== -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+
+posthog.init('phc_txeVx2MkePRPXePfipZmGq6cHYNBr2D7B8Gfbs4nJK33', {
+  api_host: 'https://us.i.posthog.com',
+  capture_pageview: true,
+  persistence: 'localStorage',
+  autocapture: true
+});
+</script>
+<!-- ==================== END POSTHOG ==================== -->
+
+<style>
+:root {
+  --burgundy: #8B1A3A;
+  --burgundy-deep: #6B1B2E;
+  --burgundy-light: #A52248;
+  --gold: #D4843C;
+  --gold-light: #E8A055;
+  --cream: #FDF8F4;
+  --cream-dark: #F5EEE8;
+  --cream-darker: #EDE3D8;
+  --dark: #3D0A1E;
+  --text: #2C1A22;
+  --muted: #9B7080;
+  --light-muted: #C4A8B5;
+  --white: #FFFFFF;
+  --gray-card: #F0EBEE;
+  --success: #2D7A4F;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  max-width: 430px;
+  margin: 0 auto;
+  position: relative;
+  overflow-x: hidden;}
+body.am { font-family: 'Noto Sans Ethiopic', sans-serif; }
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  z-index: 100;
+  background: transparent;padding: 14px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+nav.scrolled {
+  background: rgba(253, 248, 244, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(139, 26, 58, 0.1);
+  box-shadow: 0 2px 20px rgba(61, 10, 30, 0.08);
+}
+.nav-brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+.nav-logo { width: 44px; height: 44px; object-fit: contain; background: transparent; }
+.nav-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--burgundy);
+}
+.nav-right { display: flex; align-items: center; gap: 8px; }
+.lang-toggle {
+  display: flex; border: 1.5px solid var(--burgundy-deep);
+  border-radius: 100px; overflow: hidden; cursor: pointer;
+}
+.lang-opt {
+  padding: 4px 10px; font-size: 11px; font-weight: 600;
+  color: var(--burgundy); background: transparent;
+  border: none; cursor: pointer; transition: all 0.2s;
+}
+.lang-opt.active { background: var(--burgundy); color: var(--gold); }
+.nav-cta {
+  background: var(--gold); color: var(--dark);
+  font-size: 12px; font-weight: 600;
+  padding: 8px 14px; border-radius: 100px;
+  border: none; cursor: pointer; text-decoration: none;
+  transition: background 0.2s;
+}
+.nav-cta:hover { background: var(--gold-light); }
+/* ── SCREENS ── */
+.screen { display: none; padding-top: 62px; }
+.screen.active { display: block; }
+/* ── HERO ── */
+#screen-landing {
+  background: var(--cream);
+}
+.hero {
+  padding: 48px 24px 32px;
+  text-align: center;
+  background: var(--cream);
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 1.5px solid var(--burgundy);
+  border-radius: 100px; padding: 6px 14px;
+  margin-bottom: 28px;
+  font-size: 12px; font-weight: 500; color: var(--burgundy);
+}
+.badge-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #2D7A4F; flex-shrink: 0;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 52px; line-height: 1.0;
+  font-weight: 900; margin-bottom: 16px;
+}
+.hero h1 .line1 { color: var(--burgundy); display: block; }
+.hero h1 .line2 { color: var(--gold); display: block; }
+.hero-sub {
+  font-size: 15px; color: var(--muted); line-height: 1.6;
+  margin-bottom: 28px; font-weight: 400;
+}
+.hero-cta {
+  display: block; width: 100%;
+  background: var(--gold); color: var(--dark);
+  font-size: 16px; font-weight: 600;
+  padding: 18px 24px; border-radius: 100px;
+  border: none; cursor: pointer;
+  margin-bottom: 20px;
+  transition: background 0.2s, transform 0.15s;
+  text-align: center;
+}
+.hero-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+.trust-strip {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: 14px; margin-bottom: 36px;
+}
+.trust-item {
+  display: flex; align-items: center; gap: 5px;
+  font-size: 11px; color: var(--muted); font-weight: 500;
+}
+.trust-icon { font-size: 13px; }
+.hero-img {
+  width: 100%; border-radius: 16px;
+  overflow: hidden; margin-bottom: 0;
+}
+.hero-img img { width: 100%; display: block; }
+/* ── HOW IT WORKS ── */
+.section-how {
+  background: var(--cream-dark);
+  padding: 56px 24px;
+}
+.section-label {
+  font-size: 10px; font-weight: 600;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--burgundy); margin-bottom: 10px;
+}
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px; font-weight: 700;
+  color: var(--dark); line-height: 1.2;
+  margin-bottom: 36px;
+}
+.step-cards { display: flex; flex-direction: column; gap: 14px; }
+.step-card {
+  background: var(--white); border-radius: 16px;
+  padding: 20px; display: flex; gap: 16px; align-items: flex-start;
+  border: 1px solid rgba(139,26,58,0.07);
+}
+.step-num {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--burgundy); color: var(--gold);
+  font-family: 'Playfair Display', serif;
+  font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.step-body h3 { font-size: 15px; font-weight: 600; color: var(--dark); margin-bottom: 5px; }
+.step-body p { font-size: 13px; color: var(--muted); line-height: 1.55; }
+/* ── BEFORE AFTER ── */
+.section-ba {
+  background: var(--cream);
+  padding: 56px 24px;
+}
+.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ba-col { border-radius: 14px; padding: 18px 16px; }
+.ba-col.pain { background: var(--gray-card); }
+.ba-col.gain { background: #FEF5EB; }
+.ba-header {
+  font-size: 12px; font-weight: 600;
+  margin-bottom: 18px; padding-bottom: 10px;
+  border-bottom: 1.5px solid;
+}
+.ba-col.pain .ba-header { color: #7A5060; border-color: #D4B8C0; }
+.ba-col.gain .ba-header { color: var(--gold); border-color: var(--gold); }
+.ba-item { margin-bottom: 16px; }
+.ba-item:last-child { margin-bottom: 0; }
+.ba-icon { font-size: 14px; margin-bottom: 4px; display: block; }
+.ba-main { font-size: 12px; font-weight: 600; color: var(--dark); margin-bottom: 3px; line-height: 1.3; }
+.ba-sub { font-size: 11px; color: var(--muted); font-style: italic; line-height: 1.4; }
+/* ── QR SECTION ── */
+.section-qr {
+  background: var(--dark);
+  padding: 56px 24px;
+  text-align: center;
+}
+.section-qr .section-label { color: var(--gold); opacity: 0.8; }
+.section-qr .section-title { color: var(--cream); margin-bottom: 14px; }
+.qr-body {
+  font-size: 14px; color: rgba(253,248,244,0.55);
+  line-height: 1.65; margin-bottom: 32px;
+}
+.qr-box {
+  display: inline-block;
+  border: 2px solid rgba(212,132,60,0.4);
+  border-radius: 16px; padding: 20px;
+  margin-bottom: 12px;
+}
+.qr-placeholder {
+  width: 80px; height: 80px;
+  display: grid; grid-template-columns: repeat(7,1fr); gap: 2px;
+}
+.qr-placeholder span {
+  border-radius: 1px;
+}
+.qr-label { font-size: 11px; color: var(--gold); font-weight: 600; letter-spacing: 0.08em; }
+/* ── REVIEWS ── */
+.section-reviews {
+  background: var(--cream-dark);
+  padding: 56px 24px;
+}
+.review-cards { display: flex; flex-direction: column; gap: 14px; }
+.review-card {
+  background: var(--white); border-radius: 16px;
+  padding: 22px 20px;
+  border: 1px solid rgba(139,26,58,0.07);
+}
+.review-stars { color: var(--gold); font-size: 14px; margin-bottom: 12px; }
+.review-text {
+  font-size: 14px; color: var(--text);
+  line-height: 1.6; font-style: italic;
+  margin-bottom: 16px;
+}
+.review-author { display: flex; align-items: center; gap: 10px; }
+.review-avatar {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--burgundy); color: var(--gold);
+  font-size: 12px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Playfair Display', serif;
+  flex-shrink: 0;
+}
+.review-name { font-size: 13px; font-weight: 600; color: var(--dark); }
+.review-area { font-size: 11px; color: var(--muted); }
+/* ── FINAL CTA ── */
+.section-final {
+  background: var(--burgundy-deep);
+  padding: 56px 24px;
+  text-align: center;
+}
+.section-final h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 34px; font-weight: 700;
+  color: var(--cream); line-height: 1.2;
+  margin-bottom: 12px;
+}
+.section-final p { font-size: 14px; color: rgba(253,248,244,0.55); margin-bottom: 28px; }
+.final-cta {
+  display: block; width: 100%;
+  background: var(--gold); color: var(--dark);
+  font-size: 16px; font-weight: 600;
+  padding: 18px; border-radius: 100px;
+  border: none; cursor: pointer; margin-bottom: 12px;
+  transition: background 0.2s;
+}
+.final-cta:hover { background: var(--gold-light); }
+.final-note { font-size: 11px; color: rgba(253,248,244,0.35); letter-spacing: 0.06em; text-transform: uppercase; }
+.footer-logo {
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; margin-top: 36px; padding-top: 24px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+.footer-logo img { width: 44px; height: 44px; object-fit: contain; background: transparent; }
+.footer-logo span { font-family: 'Playfair Display', serif; font-size: 14px; color: rgba(253,248,244,0.35); }
+/* ─────────────────────────────────────────────
+   ORDER FLOW SCREENS
+───────────────────────────────────────────── */
+.order-screen {
+  min-height: calc(100vh - 62px);
+  background: var(--dark);
+  padding: 20px 20px 100px;
+}
+/* Order header */
+.order-header {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 28px;
+}
+.order-back {
+  background: rgba(255,255,255,0.08); border: none;
+  width: 36px; height: 36px; border-radius: 50%;
+  color: var(--cream); font-size: 16px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.order-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; font-weight: 700; color: var(--cream);
+}
+.step-dots { display: flex; gap: 6px; }
+.step-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: rgba(255,255,255,0.2);
+  transition: background 0.2s;
+}
+.step-dot.active { background: var(--gold); }
+.step-dot.done { background: rgba(212,132,60,0.4); }
+/* Pack selection */
+.pack-section-title {
+  font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 4px;
+}
+.pack-section-sub { font-size: 12px; color: rgba(253,248,244,0.4); margin-bottom: 20px; }
+.pack-cards { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.pack-card {
+  background: rgba(255,255,255,0.04);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 16px 18px;
+  cursor: pointer; position: relative;
+  transition: all 0.2s;
+  display: flex; align-items: center; gap: 14px;
+}
+.pack-card.premium {
+  border-color: rgba(212,132,60,0.65);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(212,132,60,0.22) 0%, rgba(255,255,255,0.02) 55%),
+    radial-gradient(140% 140% at 100% 0%, rgba(139,26,58,0.22) 0%, rgba(255,255,255,0.01) 60%),
+    rgba(255,255,255,0.04);
+  box-shadow: 0 18px 46px rgba(0,0,0,0.28);
+  overflow: hidden;
+}
+.pack-card.premium::before {
+  content: "";
+  position: absolute;
+  inset: -40% -30%;
+  background: linear-gradient(115deg, transparent 0%, rgba(212,132,60,0.20) 35%, rgba(255,255,255,0.10) 50%, rgba(212,132,60,0.18) 65%, transparent 100%);
+  transform: translateX(-35%) rotate(8deg);
+  opacity: 0;
+  transition: opacity 0.2s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.pack-card.premium:hover::before {
+  opacity: 1;
+  transform: translateX(-18%) rotate(8deg);
+}
+.pack-card.premium.selected {
+  border-color: var(--gold);
+  background:
+    radial-gradient(120% 120% at 0% 0%, rgba(212,132,60,0.28) 0%, rgba(255,255,255,0.03) 55%),
+    radial-gradient(140% 140% at 100% 0%, rgba(139,26,58,0.26) 0%, rgba(255,255,255,0.02) 60%),
+    rgba(212,132,60,0.10);
+}
+.pack-premium-badge {
+  position: absolute; top: -8px; left: 14px;
+  background: linear-gradient(180deg, rgba(232,160,85,1) 0%, rgba(212,132,60,1) 100%);
+  color: var(--dark);
+  font-size: 10px; font-weight: 800;
+  padding: 3px 10px; border-radius: 100px;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  box-shadow: 0 10px 26px rgba(212,132,60,0.32);
+}
+.pack-premium-badge span { opacity: 0.95; }
+.pack-premium-spark {
+  position: absolute; right: 14px; top: -10px;
+  width: 24px; height: 24px; border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(212,132,60,0.14);
+  border: 1px solid rgba(212,132,60,0.35);
+  color: rgba(253,248,244,0.85);
+  font-size: 13px;
+}
+.pack-card.selected {
+  border-color: var(--gold);
+  background: rgba(212,132,60,0.08);
+}
+.pack-card-img {
+  width: 60px; height: 60px; object-fit: cover;
+  border-radius: 10px; flex-shrink: 0;
+}
+.pack-card-info { flex: 1; }
+.pack-size { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 3px; }
+.pack-price { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--cream); margin-bottom: 2px; }
+.pack-desc { font-size: 11px; color: rgba(253,248,244,0.4); }
+.pack-check {
+  width: 22px; height: 22px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.2);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 11px; color: transparent;
+  transition: all 0.2s;
+}
+.pack-card.selected .pack-check { background: var(--gold); border-color: var(--gold); color: var(--dark); }
+.pack-best {
+  position: absolute; top: -8px; left: 14px;
+  background: var(--gold); color: var(--dark);
+  font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 100px;
+}
+.pack-star {
+  position: absolute; top: -8px; right: 14px;
+  width: 22px; height: 22px; border-radius: 8px;
+  background: var(--gold); color: var(--dark);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 900;
+  box-shadow: 0 10px 26px rgba(212,132,60,0.26);
+}
+/* Quantity */
+.qty-label { font-size: 13px; font-weight: 600; color: var(--cream); margin-bottom: 14px; }
+.qty-row { display: flex; align-items: center; justify-content: center; gap: 24px; margin-bottom: 14px; }
+.qty-btn {
+  width: 44px; height: 44px; border-radius: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--cream); font-size: 22px;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  transition: background 0.2s; user-select: none;
+}
+.qty-btn:hover { background: rgba(255,255,255,0.14); }
+.qty-num {
+  font-family: 'Playfair Display', serif;
+  font-size: 40px; font-weight: 700; color: var(--cream);
+  min-width: 52px; text-align: center; line-height: 1;
+}
+.qty-text { font-size: 11px; color: rgba(253,248,244,0.35); text-align: center; }
+.qty-chips { display: flex; gap: 8px; justify-content: center; margin-bottom: 28px; flex-wrap: wrap; }
+.qty-chip {
+  width: 38px; height: 38px; border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.15);
+  background: transparent; color: rgba(253,248,244,0.6);
+  font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all 0.2s;
+  display: flex; align-items: center; justify-content: center;
+}
+.qty-chip.active { background: var(--gold); border-color: var(--gold); color: var(--dark); font-weight: 700; }
+/* Total bar */
+.total-bar {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px; padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 24px;
+}
+.total-label { font-size: 13px; color: rgba(253,248,244,0.45); }
+.total-value { font-family: 'Playfair Display', serif; font-size: 24px; font-weight: 700; color: var(--gold); }
+/* Form */
+.form-field { margin-bottom: 18px; }
+.form-label {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.1em;
+  text-transform: uppercase; color: rgba(253,248,244,0.5);
+  margin-bottom: 8px; display: block;
+}
+.form-input {
+  width: 100%;
+  background: rgba(255,255,255,0.06);
+  border: 1.5px solid rgba(255,255,255,0.1);
+  border-radius: 12px; padding: 14px 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px; color: var(--cream);
+  outline: none; transition: border-color 0.2s;
+  -webkit-appearance: none;
+}
+.form-input::placeholder { color: rgba(253,248,244,0.2); }
+.form-input:focus { border-color: rgba(212,132,60,0.6); }
+.form-hint { font-size: 11px; color: rgba(253,248,244,0.3); margin-top: 6px; font-style: italic; }
+/* Order summary mini */
+.order-summary-mini {
+  background: rgba(255,255,255,0.04);
+  border-radius: 10px; padding: 12px 16px;
+  display: flex; justify-content: space-between;
+  margin-bottom: 24px;
+}
+.osm-label { font-size: 12px; color: rgba(253,248,244,0.4); }
+.osm-value { font-size: 13px; font-weight: 600; color: var(--gold); }
+/* Trust row */
+.trust-row {
+  display: flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px; padding: 10px 14px;
+  margin-bottom: 24px;
+}
+.trust-row-text { font-size: 11px; color: rgba(253,248,244,0.35); line-height: 1.4; }
+/* Bottom CTA fixed */
+.bottom-cta {
+  position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 100%; max-width: 430px;
+  padding: 16px 20px;
+  background: linear-gradient(transparent, var(--dark) 30%);
+}
+.bottom-cta-btn {
+  width: 100%; background: var(--gold); color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 16px; font-weight: 700;
+  padding: 17px; border-radius: 14px;
+  border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+.bottom-cta-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+.bottom-cta-btn:disabled { opacity: 0.4; cursor: not-allowed; transform: none; }
+.bottom-cta-note { font-size: 11px; color: rgba(253,248,244,0.25); text-align: center; margin-top: 6px; }
+/* ── CONFIRM SCREEN ── */
+.confirm-screen {
+  min-height: calc(100vh - 62px);
+  background: var(--dark);
+  padding: 60px 24px 100px;
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+}
+.confirm-ring {
+  width: 88px; height: 88px; border-radius: 50%;
+  border: 2px solid rgba(212,132,60,0.25);
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 28px; position: relative;
+}
+.confirm-circle {
+  width: 68px; height: 68px; border-radius: 50%;
+  background: var(--gold);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: var(--dark); font-weight: 700;
+}
+.confirm-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px; font-weight: 700; color: var(--cream);
+  margin-bottom: 10px;
+}
+.confirm-sub { font-size: 14px; color: rgba(253,248,244,0.45); line-height: 1.6; margin-bottom: 36px; max-width: 280px; }
+.confirm-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 16px; padding: 20px; width: 100%; margin-bottom: 16px;
+}
+.confirm-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.confirm-row:last-child { border-bottom: none; }
+.confirm-key { font-size: 12px; color: rgba(253,248,244,0.35); }
+.confirm-val { font-size: 13px; font-weight: 500; color: var(--cream); }
+.confirm-val.gold { color: var(--gold); font-family: 'Playfair Display', serif; font-size: 15px; }
+.confirm-note { font-size: 12px; color: rgba(253,248,244,0.25); margin-bottom: 32px; }
+.reorder-btn {
+  width: 100%; background: transparent;
+  border: 1.5px solid rgba(212,132,60,0.5);
+  color: var(--gold); font-size: 15px; font-weight: 600;
+  padding: 16px; border-radius: 14px;
+  cursor: pointer; transition: all 0.2s;
+  font-family: 'DM Sans', sans-serif;
+}
+.reorder-btn:hover { background: rgba(212,132,60,0.08); }
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--success); color: white;
+  font-size: 13px; font-weight: 500;
+  padding: 10px 20px; border-radius: 100px;
+  opacity: 0; transition: all 0.3s; z-index: 999;
+  white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+/* Animations */
+@keyframes fadeUp { from { opacity:0; transform:translateY(16px); } to { opacity:1; transform:translateY(0); } }
+.fade-up { animation: fadeUp 0.5s ease both; }
+.fade-up-2 { animation: fadeUp 0.5s 0.1s ease both; }
+.fade-up-3 { animation: fadeUp 0.5s 0.2s ease both; }
+.fade-up-4 { animation: fadeUp 0.5s 0.3s ease both; }
+.fade-up-5 { animation: fadeUp 0.5s 0.4s ease both; }
+/* Scroll reveal */
+.reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand" onclick="showScreen('landing'); return false;">
+    <img src="images/icon.png" class="nav-logo" alt="QuBase">
+    <span class="nav-name">QuBase</span>
+  </a>
+  <div class="nav-right">
+    <div class="lang-toggle">
+      <button class="lang-opt active" onclick="setLang('en')">EN</button>
+      <button class="lang-opt" onclick="setLang('am')">አማ</button>
+    </div>
+    <button class="nav-cta" onclick="showScreen('packs')" data-i18n="nav_cta">Order now</button>
+  </div>
+</nav>
+<!-- ══════════════════════════════════════
+     SCREEN: LANDING PAGE
+══════════════════════════════════════ -->
+<div id="screen-landing" class="screen active">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge fade-up">
+      <span class="badge-dot"></span>
+      <span data-i18n="hero_badge">Trusted by 130+ Addis households</span>
+    </div>
+    <h1 class="fade-up-2">
+      <span class="line1" data-i18n="hero_line1">Chop Time,</span>
+      <span class="line2" data-i18n="hero_line2">Not Onions.</span>
+    </h1>
+    <p class="hero-sub fade-up-3" data-i18n="hero_sub">Fresh every day. Cooked right after you order.</p>
+    <button class="hero-cta fade-up-4" onclick="showScreen('packs')" data-i18n="hero_cta">Order now →</button>
+    <div class="trust-strip fade-up-5">
+      <div class="trust-item"><span class="trust-icon">⏱</span><span data-i18n="trust_1">Save 1hr per meal</span></div>
+      <div class="trust-item"><span class="trust-icon">🚚</span><span data-i18n="trust_2">Same-day delivery</span></div>
+      <div class="trust-item"><span class="trust-icon">🍳</span><span data-i18n="trust_3">Cooked fresh to order</span></div>
+      <div class="trust-item"><span class="trust-icon">❤️</span><span data-i18n="trust_4">130+ households</span></div>
+    </div>
+    <div class="hero-img fade-up-5">
+      <img src="images/hero.jpg" alt="QuBase onion base packs — 300g, 500g, 750g">
+    </div>
+  </section>
+  <!-- HOW IT WORKS -->
+  <section class="section-how">
+    <p class="section-label reveal" data-i18n="how_label">How it works</p>
+    <h2 class="section-title reveal" data-i18n="how_title">Three steps to your next meal, sorted.</h2>
+    <div class="step-cards">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <h3 data-i18n="step1_title">Choose your pack</h3>
+          <p data-i18n="step1_body">300g, 500g, or 750g. Pick what feeds your household tonight.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <h3 data-i18n="step2_title">Tell us your location</h3>
+          <p data-i18n="step2_body"> Just say "near Edna Mall" or "CMC roundabout" and our rider finds you.</p>
+        </div>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <h3 data-i18n="step3_title">Cook in seconds</h3>
+          <p data-i18n="step3_body">Your onion base is ready. Open the pack, heat, and cook like a pro.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- BEFORE / AFTER -->
+  <section class="section-ba">
+    <p class="section-label reveal" data-i18n="ba_label">The difference</p>
+    <h2 class="section-title reveal" data-i18n="ba_title">You already know the pain.</h2>
+    <div class="ba-grid reveal">
+      <div class="ba-col pain">
+        <div class="ba-header" data-i18n="ba_without">Without us</div>
+        <div class="ba-item">
+          <span class="ba-icon">✕</span>
+          <div class="ba-main" data-i18n="pain1_main">Crying and burning eyes</div>
+          <div class="ba-sub" data-i18n="pain1_sub">Every single time you chop a dozen onions.</div>
+        </div>
+        <div class="ba-item">
+          <span class="ba-icon">✕</span>
+          <div class="ba-main" data-i18n="pain2_main">45+ minutes of wasted prep</div>
+          <div class="ba-sub" data-i18n="pain2_sub">Before the fun part even starts.</div>
+        </div>
+        <div class="ba-item">
+          <span class="ba-icon">✕</span>
+          <div class="ba-main" data-i18n="pain3_main">Smelly hands and kitchen</div>
+          <div class="ba-sub" data-i18n="pain3_sub">The scent that lingers through your shower.</div>
+        </div>
+      </div>
+      <div class="ba-col gain">
+        <div class="ba-header" data-i18n="ba_with">With us</div>
+        <div class="ba-item">
+          <span class="ba-icon">✓</span>
+          <div class="ba-main" data-i18n="gain1_main">Zero tears. Zero irritation.</div>
+          <div class="ba-sub" data-i18n="gain1_sub">Just pure, fresh aroma and total comfort.</div>
+        </div>
+        <div class="ba-item">
+          <span class="ba-icon">✓</span>
+          <div class="ba-main" data-i18n="gain2_main">Dinner in minutes.</div>
+          <div class="ba-sub" data-i18n="gain2_sub">From hungry to happy in less than 15 mins.</div>
+        </div>
+        <div class="ba-item">
+          <span class="ba-icon">✓</span>
+          <div class="ba-main" data-i18n="gain3_main">Fresh kitchen.</div>
+          <div class="ba-sub" data-i18n="gain3_sub">No lingering odors. Just the smell of Wot.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- QR PLAYLIST -->
+  <section class="section-qr">
+    <p class="section-label reveal">Something extra</p>
+    <h2 class="section-title reveal" data-i18n="qr_title1">Scan the pack.<br>Cook in the vibe.</h2>
+    <p class="qr-body reveal" data-i18n="qr_body">Every QuBase pack has a QR code. Scan it and get a hand-picked Ethiopian playlist to cook to. Less stress. More rhythm.</p>
+    <div class="reveal">
+      <div class="qr-box">
+        <svg width="80" height="80" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="2" y="2" width="28" height="28" rx="3" stroke="#D4843C" stroke-width="2" fill="none"/>
+          <rect x="8" y="8" width="16" height="16" rx="1" fill="#D4843C" fill-opacity="0.6"/>
+          <rect x="50" y="2" width="28" height="28" rx="3" stroke="#D4843C" stroke-width="2" fill="none"/>
+          <rect x="56" y="8" width="16" height="16" rx="1" fill="#D4843C" fill-opacity="0.6"/>
+          <rect x="2" y="50" width="28" height="28" rx="3" stroke="#D4843C" stroke-width="2" fill="none"/>
+          <rect x="8" y="56" width="16" height="16" rx="1" fill="#D4843C" fill-opacity="0.6"/>
+          <rect x="38" y="38" width="6" height="6" rx="1" fill="#D4843C"/>
+          <rect x="48" y="38" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.5"/>
+          <rect x="58" y="38" width="6" height="6" rx="1" fill="#D4843C"/>
+          <rect x="68" y="38" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.4"/>
+          <rect x="38" y="48" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.4"/>
+          <rect x="48" y="48" width="6" height="6" rx="1" fill="#D4843C"/>
+          <rect x="38" y="58" width="6" height="6" rx="1" fill="#D4843C"/>
+          <rect x="58" y="58" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.6"/>
+          <rect x="48" y="68" width="6" height="6" rx="1" fill="#D4843C"/>
+          <rect x="68" y="68" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.5"/>
+          <rect x="68" y="48" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.7"/>
+          <rect x="58" y="68" width="6" height="6" rx="1" fill="#D4843C" fill-opacity="0.3"/>
+        </svg>
+      </div>
+      <p class="qr-label" data-i18n="qr_label">Scan on your pack</p>
+    </div>
+  </section>
+  <!-- REVIEWS -->
+  <section class="section-reviews">
+    <p class="section-label reveal" data-i18n="rev_label">What households say</p>
+    <h2 class="section-title reveal" data-i18n="rev_title">Addis families love it.</h2>
+    <div class="review-cards">
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text" data-i18n="rev1_text">"I used to spend an hour every night just on onions. Now I open the pack and my wot is ready in half the time. I order every week."</p>
+        <div class="review-author">
+          <div class="review-avatar">NA</div>
+          <div>
+            <div class="review-name">Nati A.</div>
+            <div class="review-area">Bole, Addis Ababa</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text" data-i18n="rev2_text">"My house help used to complain about chopping onions every day. Since we started using QuBase, dinner is faster and she has time for other things."</p>
+        <div class="review-author">
+          <div class="review-avatar">TM</div>
+          <div>
+            <div class="review-name">Tigist M.</div>
+            <div class="review-area">Gerji, Addis Ababa</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text" data-i18n="rev3_text">"The quality is the same every single time. That consistency is what keeps me coming back. It tastes like I made it myself. Plus the delivery was fast."</p>
+        <div class="review-author">
+          <div class="review-avatar">HB</div>
+          <div>
+            <div class="review-name">Hirut B.</div>
+            <div class="review-area">Old Airport, Addis Ababa</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- FINAL CTA -->
+  <section class="section-final">
+    <h2 class="reveal" data-i18n="final_title">Ready to get your time back?</h2>
+    <p class="reveal" data-i18n="final_sub">Order now. Same-day delivery in Addis Ababa.</p>
+    <button class="final-cta reveal" onclick="showScreen('packs')" data-i18n="final_cta">Order now →</button>
+    <p class="final-note reveal" data-i18n="final_note">Cash on delivery · No account needed</p>
+    <div class="footer-logo">
+      <img src="images/icon.png" alt="QuBase">
+      <span>QuBase</span>
+    </div>
+  </section>
+</div>
+<!-- ══════════════════════════════════════
+     SCREEN: PACK SELECTION
+══════════════════════════════════════ -->
+<div id="screen-packs" class="screen">
+  <div class="order-screen">
+    <div class="order-header">
+      <button class="order-back" onclick="showScreen('landing')">←</button>
+      <span class="order-title" data-i18n="pack_screen_title">Choose your pack</span>
+      <div class="step-dots">
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+        <div class="step-dot"></div>
+      </div>
+    </div>
+    <p class="pack-section-title" data-i18n="pack_title">Select a size</p>
+    <p class="pack-section-sub" data-i18n="pack_sub">Tap to select, then set quantity below.</p>
+    <div class="pack-cards">
+      <div class="pack-card" data-price="699" data-size="1.2kg — Doro-Wet Package" onclick="selectPack(this)">
+        <div class="pack-star" aria-hidden="true">★</div>
+        <img src="images/new.jpeg" class="pack-card-img" alt="1.2kg premium pack">
+        <div class="pack-card-info">
+          <div class="pack-size" data-i18n="pack_premium_label">1.2kg — Doro-Wet Pack</div>
+          <div class="pack-price">ETB 699</div>
+          <div class="pack-desc" data-i18n="pack_premium_desc">Cooks 1 whole chicken for doro wot</div>
+        </div>
+        <div class="pack-check">✓</div>
+      </div>
+      <div class="pack-card" data-price="249" data-size="300g Small" onclick="selectPack(this)">
+        <img src="images/1.jpeg" class="pack-card-img" alt="300g pack">
+        <div class="pack-card-info">
+          <div class="pack-size" data-i18n="pack_small_label">300g — Small</div>
+          <div class="pack-price">ETB 249</div>
+          <div class="pack-desc" data-i18n="pack_small_desc">Cooks ~3 pots of stew</div>
+        </div>
+        <div class="pack-check">✓</div>
+      </div>
+      <div class="pack-card selected" data-price="299" data-size="500g Medium" onclick="selectPack(this)">
+        <img src="images/2.jpeg" class="pack-card-img" alt="500g pack">
+        <div class="pack-card-info">
+          <div class="pack-size" data-i18n="pack_med_label">500g — Medium</div>
+          <div class="pack-price">ETB 299</div>
+          <div class="pack-desc" data-i18n="pack_med_desc">Cooks ~5 pots of stew</div>
+        </div>
+        <div class="pack-check">✓</div>
+      </div>
+      <div class="pack-card" data-price="349" data-size="750g Family" onclick="selectPack(this)" style="padding-top:24px">
+        <div class="pack-best" data-i18n="pack_best">Best value</div>
+        <img src="images/3.jpeg" class="pack-card-img" alt="750g pack">
+        <div class="pack-card-info">
+          <div class="pack-size" data-i18n="pack_fam_label">750g — Family</div>
+          <div class="pack-price">ETB 349</div>
+          <div class="pack-desc" data-i18n="pack_fam_desc">Cooks ~8 pots of stew</div>
+        </div>
+        <div class="pack-check">✓</div>
+      </div>
+    </div>
+    <p class="qty-label" data-i18n="qty_label">How many packs?</p>
+    <div class="qty-row">
+      <button class="qty-btn" onclick="changeQty(-1)">−</button>
+      <div>
+        <div class="qty-num" id="qty-display">1</div>
+        <div class="qty-text" data-i18n="qty_text">packs</div>
+      </div>
+      <button class="qty-btn" onclick="changeQty(1)">+</button>
+    </div>
+    <div class="qty-chips">
+      <button class="qty-chip active" onclick="setQty(1,this)">1</button>
+      <button class="qty-chip" onclick="setQty(2,this)">2</button>
+      <button class="qty-chip" onclick="setQty(3,this)">3</button>
+      <button class="qty-chip" onclick="setQty(5,this)">5</button>
+      <button class="qty-chip" onclick="setQty(10,this)">10</button>
+    </div>
+    <div class="total-bar">
+      <span class="total-label" data-i18n="total_label">Order total</span>
+      <span class="total-value" id="total-display">ETB 299</span>
+    </div>
+  </div>
+  <div class="bottom-cta">
+    <button class="bottom-cta-btn" onclick="showScreen('details')" data-i18n="pack_continue">Continue →</button>
+    <p class="bottom-cta-note" data-i18n="pack_note">Cash on delivery · No account needed</p>
+  </div>
+</div>
+<!-- ══════════════════════════════════════
+     SCREEN: DELIVERY DETAILS
+══════════════════════════════════════ -->
+<div id="screen-details" class="screen">
+  <div class="order-screen">
+    <div class="order-header">
+      <button class="order-back" onclick="showScreen('packs')">←</button>
+      <span class="order-title" data-i18n="details_title">Delivery details</span>
+      <div class="step-dots">
+        <div class="step-dot done"></div>
+        <div class="step-dot active"></div>
+        <div class="step-dot"></div>
+      </div>
+    </div>
+    <div class="order-summary-mini" id="order-summary-mini">
+      <span class="osm-label" id="summary-pack-label">500g Medium × 1</span>
+      <span class="osm-value" id="summary-total">ETB 299</span>
+    </div>
+    <div class="form-field">
+      <label class="form-label" data-i18n="form_name">Your name</label>
+      <input class="form-input" type="text" id="field-name" data-i18n-ph="form_name_ph" placeholder="e.g. Selam">
+    </div>
+    <div class="form-field">
+      <label class="form-label" data-i18n="form_phone">Phone number</label>
+      <input class="form-input" type="tel" id="field-phone" data-i18n-ph="form_phone_ph" placeholder="e.g. 09xxxxxxxx">
+    </div>
+    <div class="form-field">
+      <label class="form-label" data-i18n="form_landmark">Your location</label>
+      <input class="form-input" type="text" id="field-landmark" data-i18n-ph="form_landmark_ph" placeholder="e.g. Bole, around Edna Mall">
+    </div>
+    <div class="trust-row">
+      <span style="font-size:16px">🔒</span>
+      <p class="trust-row-text" data-i18n="form_trust">Your info is only used for delivery. Never shared with anyone.</p>
+    </div>
+  </div>
+  <div class="bottom-cta">
+    <button class="bottom-cta-btn" id="submit-btn" onclick="submitOrder()" data-i18n="form_submit">Confirm order →</button>
+    <p class="bottom-cta-note" data-i18n="form_cod">Cash on delivery · Same-day delivery</p>
+  </div>
+</div>
+<!-- ══════════════════════════════════════
+     SCREEN: CONFIRMATION
+══════════════════════════════════════ -->
+<div id="screen-confirm" class="screen">
+  <div class="confirm-screen">
+    <div class="confirm-ring">
+      <div class="confirm-circle">✓</div>
+    </div>
+    <h2 class="confirm-title" data-i18n="confirm_title">Order received!</h2>
+    <p class="confirm-sub" data-i18n="confirm_sub">We'll confirm shortly. Expect delivery within 2–4 hours.</p>
+    <div class="confirm-card">
+      <div class="confirm-row">
+        <span class="confirm-key" data-i18n="confirm_ref">Order ref</span>
+        <span class="confirm-val gold" id="confirm-ref">QB-000000</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-key" data-i18n="confirm_pack">Pack</span>
+        <span class="confirm-val" id="confirm-pack">500g Medium × 1</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-key" data-i18n="confirm_total">Total</span>
+        <span class="confirm-val gold" id="confirm-total">ETB 299</span>
+      </div>
+      <div class="confirm-row">
+        <span class="confirm-key" data-i18n="confirm_landmark">Landmark</span>
+        <span class="confirm-val" id="confirm-landmark" style="text-align:right;max-width:180px">—</span>
+      </div>
+    </div>
+    <p class="confirm-note" id="confirm-phone-note">We'll reach you to confirm your order.</p>
+    <button class="reorder-btn" onclick="showScreen('packs')" data-i18n="confirm_reorder">Order again →</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+// ── STATE ──
+let qty = 1;
+let selectedPrice = 299;
+let selectedSize = '500g Medium';
+let currentLang = localStorage.getItem('qb_lang') || (navigator.language.startsWith('am') ? 'am' : 'en');
+const campaign = new URLSearchParams(window.location.search).get('ref') || 'direct';
+
+// ── POSTHOG TRACKING ──
+function trackEvent(eventName, properties = {}) {
+  if (typeof posthog !== 'undefined') {
+    posthog.capture(eventName, {
+      ...properties,
+      campaign: campaign,
+      language: currentLang,
+      page: document.querySelector('.screen.active') ? document.querySelector('.screen.active').id : 'unknown'
+    });
+  }
+}
+
+// ── STRINGS ──
+const S = {
+  en: {
+    nav_cta:'Order now',
+    hero_badge:'Trusted by 130+ Addis households',
+    hero_line1:'Chop Time,', hero_line2:'Not Onions.',
+    hero_sub:'Fresh every day. Cooked right after you order.',
+    hero_cta:'Order now →',
+    trust_1:'Save 1hr per meal', trust_2:'Same-day delivery', trust_3:'Cooked fresh to order', trust_4:'130+ households',
+    how_label:'How it works', how_title:'Three steps to your next meal, sorted.',
+    step1_title:'Choose your pack', step1_body:'300g, 500g, or 750g. Pick what feeds your household tonight.',
+    step2_title:'Tell us your location', step2_body:'Just say "near Edna Mall" or "CMC roundabout" and our rider finds you.',
+    step3_title:'Cook in seconds', step3_body:'Your onion base is ready. Open the pack, heat, and cook like a pro.',
+    ba_label:'The difference', ba_title:'You already know the pain.',
+    ba_without:'Without us', ba_with:'With us',
+    pain1_main:'Crying and burning eyes', pain1_sub:'Every single time you chop a dozen onions.',
+    pain2_main:'45+ minutes of wasted prep', pain2_sub:'Before the fun part even starts.',
+    pain3_main:'Smelly hands and kitchen', pain3_sub:'The scent that lingers through your shower.',
+    gain1_main:'Zero tears. Zero irritation.', gain1_sub:'Just pure, fresh aroma and total comfort.',
+    gain2_main:'Dinner in minutes.', gain2_sub:'From hungry to happy in less than 15 mins.',
+    gain3_main:'Fresh kitchen.', gain3_sub:'No lingering odors. Just the smell of Wot.',
+    qr_title1:'Scan the pack.\nCook in the vibe.',
+    qr_body:'Every QuBase pack has a QR code. Scan it and get a hand-picked Ethiopian playlist to cook to. Less stress. More rhythm.',
+    qr_label:'Scan on your pack',
+    rev_label:'What households say', rev_title:'Addis families love it.',
+    rev1_text:'"I used to spend an hour every night just on onions. Now I open the pack and my wot is ready in half the time. I order every week."',
+    rev2_text:'"The consistency is amazing. It\'s exactly how my mother used to slow-cook them. Fresh, sweet, and perfectly caramelized."',
+    rev3_text:'"The quality is the same every single time. That consistency is what keeps me coming back. It tastes like I made it myself. Plus the delivery was fast."',
+    final_title:'Ready to get your time back?', final_sub:'Order now. Same-day delivery in Addis Ababa.',
+    final_cta:'Order now →', final_note:'Cash on delivery · No account needed',
+    pack_screen_title:'Choose your pack', pack_title:'Select a size', pack_sub:'Tap to select, then set quantity below.',
+    pack_small_label:'300g — Small', pack_small_desc:'Cooks ~3 pots of stew',
+    pack_med_label:'500g — Medium', pack_med_desc:'Cooks ~5 pots of stew',
+    pack_fam_label:'750g — Family', pack_fam_desc:'Cooks ~8 pots of stew',
+    pack_premium_badge:'Premium offer',
+    pack_premium_label:'1.2kg — Doro-Wet Package',
+    pack_premium_desc:'Cooks 1 whole chicken for doro wot',
+    pack_best:'Best value', qty_label:'How many packs?', qty_text:'packs',
+    total_label:'Order total', pack_continue:'Continue →', pack_note:'Cash on delivery · No account needed',
+    details_title:'Delivery details',
+    form_name:'Your name', form_name_ph:'e.g. Selam',
+    form_phone:'Phone number', form_phone_ph:'e.g. 09xxxxxxxx',
+    form_landmark:'Nearest landmark', form_landmark_ph:'e.g. Bole, around Edna Mall',
+    form_hint:'A landmark is enough',
+    form_trust:'Your info is only used for delivery. Never shared with anyone.',
+    form_submit:'Confirm order →', form_cod:'Cash on delivery · Same-day delivery',
+    confirm_title:'Order received!', confirm_sub:'We\'ll confirm shortly. Expect delivery within 2–4 hours.',
+    confirm_ref:'Order ref', confirm_pack:'Pack', confirm_total:'Total', confirm_landmark:'Landmark',
+    confirm_reorder:'Order again →',
+  },
+  am: {
+    nav_cta:'አሁኑኑ ይዘዙ',
+    hero_badge:'ከ130 በላይ የአዲስ አበባ ቤተሰቦች ምርጫ',
+    hero_line1:'ጊዜዎን ይቆጥቡ፣', hero_line2:'ሽንኩርት አይላጡ።',
+    hero_sub:'በየቀኑ ትኩስ። እንዳዘዙ ተዘጋጅቶ የሚቀርብ።',
+    hero_cta:'አሁኑኑ ይዘዙ →',
+    trust_1:'ከእያንዳንዱ ምግብ 1 ሰዓት ይቆጥቡ',
+    trust_2:'ባሉበት ቀን አና ቦታ እናደርሳለን',
+    trust_3:'በትዕዛዝዎ መሰረት ፍሬሽ ሆኖ የተዘጋጀ',
+    trust_4:'130+ ቤተሰቦች',
+    how_label:'እንዴት ይሰራል?', how_title:'በ3 ቀላል ደረጃዎች ምሳዎን ያዘጋጁ።',
+    step1_title:'መጠን ይምረጡ',
+    step1_body:'300ግ፣ 500ግ፣ ወይም 750ግ። ለቤትዎ የሚመጥነውን ይምረጡ።',
+    step2_title:'አድራሻዎን ይንገሩን',
+    step2_body:'የቤት ቁጥር አያስፈልግም። "ኤድና ሞል አካባቢ" ይበሉ።',
+    step3_title:'በደቂቃዎች ያብስሉ',
+    step3_body:'ሽንኩርቶ ዝግጁ ነው! ከፍተው ማብሰል ብቻ።',
+    ba_label:'ልዩነቱ', ba_title:'ድካሙን ያውቁታል።',
+    ba_without:'ያለ QuBase', ba_with:'ከQuBase ጋር',
+    pain1_main:'የአይን ማቃጠል እና እምባ',
+    pain1_sub:'ሽንኩርት በከተፉ ቁጥር የሚፈጠር መከራ።',
+    pain2_main:'የ45+ ደቂቃ ድካም',
+    pain2_sub:'ማብሰል ሳይጀምሩ የሚባክን ጊዜ።',
+    pain3_main:'የሽንኩርት ሽታ',
+    pain3_sub:'ከሰውነት የማይለቅ የሽንኩርት ሽታ።',
+    gain1_main:'እምባ የለም። ማቃጠል የለም።',
+    gain1_sub:'ንጹህ መዓዛ እና ምቾት ብቻ።',
+    gain2_main:'እራት በደቂቃዎች',
+    gain2_sub:'ሳይራቡ በ15 ደቂቃ ውስጥ ዝግጁ።',
+    gain3_main:'ንጹህ ኩሽና',
+    gain3_sub:'ግሩም የምግብ ሽታ ብቻ።',
+    qr_title1:'ፓኬጁን ስካን ያድርጉ። በሙዚቃ ያብስሉ።',
+    qr_body:'እያንዳንዱ ፓኬጅ QR ኮድ አለው። ሲያበስሉ የሚሰሙት ሙዚቃ ያግኙ።',
+    qr_label:'ፓኬጁ ላይ ያለውን ስካን ያድርጉ',
+    rev_label:'ደንበኞቻችን ምን ይላሉ?', rev_title:'የአዲስ አበባ ቤተሰቦች ወደውታል።',
+    rev1_text:'"ለዶሮ ወጥ ሽንኩርት በመክተፍ የማሳልፈውን ሰዓት አትርፎልኛል። ለሚሰሩ እናቶች ትልቅ እረፍት ነው!" - ሄለን',
+    rev2_text:'"ሁልጊዜ ጥራቱ አይለወጥም። ልክ እናቴ እንደምታዘጋጀው ጣፋጭ ነው።" - ሊሊ',
+    rev3_text:'"ከሌሎች አገልግሎቶች ይልቅ ፈጣን ነው። በሰዓቱ ይደርሳል።" - ዳግም',
+    final_title:'ጊዜዎን ለመቆጠብ ዝግጁ ነዎት?',
+    final_sub:'አሁኑኑ ይዘዙ። አዲስ አበባ ውስጥ ባሉበት ቀን እናደርሳለን።',
+    final_cta:'አሁኑኑ ይዘዙ →', final_note:'ሲረከቡ ይከፍላሉ · ምዝገባ አያስፈልግም',
+    pack_screen_title:'የሚፈልጉትን መጠን ይምረጡ', pack_title:'መጠን ይምረጡ',
+    pack_sub:'መጀመሪያ መጠን ይምረጡ፣ ከዚያ ብዛቱን ይጥቀሱ።',
+    pack_small_label:'300ግ — ትንሽ', pack_small_desc:'ለ~3 ድስት ወጥ የሚሆን',
+    pack_med_label:'500ግ — መካከለኛ', pack_med_desc:'ለ~5 ድስት ወጥ የሚሆን',
+    pack_fam_label:'750ግ — ለቤተሰብ', pack_fam_desc:'ለ~8 ድስት ወጥ የሚሆን',
+    pack_premium_badge:'ፕሪሚየም ኦፈር',
+    pack_premium_label:'1.2ኪ.ግ — ዶሮ ወጥ ፓኬጅ',
+    pack_premium_desc:'ለ1 ሙሉ ዶሮ ዶሮ ወጥ የሚሆን',
+    pack_best:'አትራፊ ምርጫ', qty_label:'ስንት ፓኬጅ ይፈልጋሉ?', qty_text:'ፓኬጆች',
+    total_label:'ጠቅላላ ዋጋ', pack_continue:'ቀጥል →', pack_note:'ሲረከቡ ይከፍላሉ',
+    details_title:'የመላኪያ አድራሻ',
+    form_name:'ስምዎ', form_name_ph:'ለምሳሌ፦ ሰላም',
+    form_phone:'ስልክ ቁጥር', form_phone_ph:'ለምሳሌ፦ 09xxxxxxxx',
+    form_landmark:'ቅርብ መለያ ቦታ', form_landmark_ph:'ለምሳሌ፦ ቦሌ፣ ኤድና ሞል አካባቢ',
+    form_hint:'የቤት ቁጥር አያስፈልግም — መለያ ቦታ ይበቃል',
+    form_trust:'መረጃዎ ለመላኪያ ብቻ ያገለግላል። ለሌላ ወገን አይጋራም።',
+    form_submit:'ትዕዛዙን አረጋግጥ →', form_cod:'ሲረከቡ ይከፍላሉ · ባሉበት ቀን ይደርሳል',
+    confirm_title:'ትዕዛዝዎ ተቀብለናል!',
+    confirm_sub:'በቅርቡ በስልክ እናረጋግጣለን። በ2–4 ሰዓት ውስጥ ይደርስዎታል።',
+    confirm_ref:'የትዕዛዝ ቁጥር', confirm_pack:'ፓኬጅ',
+    confirm_total:'ጠቅላላ', confirm_landmark:'ቦታ',
+    confirm_reorder:'እንደገና ይዘዙ →',
+  }
+};
+function t(key) { return S[currentLang][key] || S.en[key] || key; }
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('qb_lang', lang);
+  document.querySelectorAll('.lang-opt').forEach(b => b.classList.toggle('active', b.textContent.trim() === (lang === 'en' ? 'EN' : 'አማ')));
+  document.body.classList.toggle('am', lang === 'am');
+  document.querySelectorAll('[data-i18n]').forEach(el => { const v = t(el.getAttribute('data-i18n')); if(v) el.textContent = v; });
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => { const v = t(el.getAttribute('data-i18n-ph')); if(v) el.placeholder = v; });
+  updateTotal();
+  trackEvent('language_switched', { from: currentLang, to: lang });
+}
+
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  window.scrollTo(0, 0);
+  if (name === 'details') updateSummaryMini();
+}
+
+function selectPack(el) {
+  document.querySelectorAll('.pack-card').forEach(c => c.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedPrice = parseInt(el.dataset.price);
+  selectedSize = el.dataset.size;
+  updateTotal();
+  trackEvent('pack_selected', { size: selectedSize, price: selectedPrice });
+}
+
+function changeQty(delta) {
+  qty = Math.max(1, Math.min(10, qty + delta));
+  document.getElementById('qty-display').textContent = qty;
+  document.querySelectorAll('.qty-chip').forEach(c => c.classList.toggle('active', parseInt(c.textContent) === qty));
+  updateTotal();
+}
+
+function setQty(n, el) {
+  qty = n;
+  document.getElementById('qty-display').textContent = qty;
+  document.querySelectorAll('.qty-chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  updateTotal();
+}
+
+function updateTotal() {
+  const total = selectedPrice * qty;
+  document.getElementById('total-display').textContent = 'ETB ' + total.toLocaleString();
+}
+
+function updateSummaryMini() {
+  document.getElementById('summary-pack-label').textContent = selectedSize + ' × ' + qty;
+  document.getElementById('summary-total').textContent = 'ETB ' + (selectedPrice * qty).toLocaleString();
+}
+
+async function submitOrder() {
+  trackEvent('order_initiated', { qty, selectedSize, selectedPrice });
+
+  const name = document.getElementById('field-name').value.trim();
+  const phone = document.getElementById('field-phone').value.trim();
+  const landmark = document.getElementById('field-landmark').value.trim();
+  if (!name || !phone || !landmark) { showToast('Please fill in all fields'); return; }
+
+  const btn = document.getElementById('submit-btn');
+  const total = selectedPrice * qty;
+  btn.disabled = true;
+  btn.textContent = '⏳ Placing order...';
+
+  try {
+    const res = await fetch('https://qubase-backend-1.onrender.com/orders', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name,
+        phone,
+        landmark,
+        pack: selectedSize,
+        qty,
+        price_per_unit: selectedPrice,
+        total,
+        ref_tag: campaign,
+        lang: currentLang
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.success) {
+      throw new Error(data.error || 'Order failed');
+    }
+
+    trackEvent('order_confirmed', {
+      order_ref: data.order_ref,
+      total: total,
+      pack: selectedSize,
+      qty: qty
+    });
+
+    document.getElementById('confirm-ref').textContent = data.order_ref;
+    document.getElementById('confirm-pack').textContent = selectedSize + ' × ' + qty;
+    document.getElementById('confirm-total').textContent = 'ETB ' + total.toLocaleString();
+    document.getElementById('confirm-landmark').textContent = landmark;
+    document.getElementById('confirm-phone-note').textContent = 'We\'ll reach you on ' + phone + ' to confirm.';
+    showScreen('confirm');
+  } catch (e) {
+    console.error('Order error:', e);
+    trackEvent('order_failed', { error: e.message });
+    showToast('❌ Could not place order. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = t('form_submit');
+  }
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+  // ==================== FIX FOR $PAGELEAVE WARNING ====================
+function trackPageLeave() {
+  if (typeof posthog !== 'undefined') {
+    posthog.capture('$pageleave');
+  }
+}
+window.addEventListener('beforeunload', trackPageLeave);
+
+const originalShowScreen = showScreen;
+showScreen = function(name) {
+  trackPageLeave();
+  originalShowScreen(name);
+};
+// ==================== END FIX ====================
+  
+// Track CTA clicks
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('.hero-cta, .final-cta, .bottom-cta-btn, .nav-cta').forEach(btn => {
+    btn.addEventListener('click', () => {
+      trackEvent('cta_clicked', { button_text: btn.textContent.trim() });
+    });
+  });
+});
+
+// Nav glass on scroll
+const navEl = document.querySelector('nav');
+window.addEventListener('scroll', () => {
+  navEl.classList.toggle('scrolled', window.scrollY > 10);
+}, { passive: true });
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Init language
+setLang(currentLang);
+</script>
+</body>
+</html>
