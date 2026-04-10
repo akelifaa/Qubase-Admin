@@ -1,0 +1,1178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QuBase — Admin Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<style>
+:root {
+  --burgundy: #8B1A3A;
+  --burgundy-deep: #6B1B2E;
+  --burgundy-light: #A52248;
+  --gold: #D4843C;
+  --gold-light: #E8A055;
+  --cream: #FDF8F4;
+  --cream-dark: #F5EEE8;
+  --dark: #3D0A1E;
+  --text: #2C1A22;
+  --muted: #9B7080;
+  --white: #FFFFFF;
+  --success: #2D7A4F;
+  --danger: #C0392B;
+  --warning: #E67E22;
+  --info: #2980B9;
+  --sidebar-w: 240px;
+  --radius: 12px;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--dark);
+  padding: 24px 0;
+  display: flex; flex-direction: column;
+  z-index: 100;
+  transition: transform 0.3s;
+}
+.sidebar-brand {
+  display: flex; align-items: center; gap: 10px;
+  padding: 0 24px; margin-bottom: 36px;
+  text-decoration: none;
+}
+.sidebar-brand h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--gold);
+}
+.sidebar-brand small {
+  font-size: 10px; color: rgba(253,248,244,0.35);
+  letter-spacing: 0.08em; text-transform: uppercase;
+}
+.sidebar-nav { flex: 1; }
+.sidebar-nav a {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 24px;
+  font-size: 14px; font-weight: 500;
+  color: rgba(253,248,244,0.55);
+  text-decoration: none;
+  transition: all 0.2s;
+  border-left: 3px solid transparent;
+}
+.sidebar-nav a:hover {
+  color: var(--cream);
+  background: rgba(255,255,255,0.04);
+}
+.sidebar-nav a.active {
+  color: var(--gold);
+  background: rgba(212,132,60,0.08);
+  border-left-color: var(--gold);
+  font-weight: 600;
+}
+.sidebar-nav a .icon { font-size: 18px; width: 24px; text-align: center; }
+.sidebar-footer {
+  padding: 16px 24px;
+  border-top: 1px solid rgba(255,255,255,0.06);
+}
+.sidebar-footer a {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 12px; color: rgba(253,248,244,0.3);
+  text-decoration: none;
+}
+
+/* ── MAIN ── */
+.main {
+  margin-left: var(--sidebar-w);
+  padding: 28px 32px;
+  min-height: 100vh;
+}
+
+/* ── TOP BAR ── */
+.top-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  margin-bottom: 28px;
+}
+.top-bar h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px; font-weight: 700;
+  color: var(--dark);
+}
+.top-bar-actions { display: flex; gap: 10px; align-items: center; }
+.btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 10px 18px; border-radius: 10px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600;
+  border: none; cursor: pointer;
+  transition: all 0.2s;
+}
+.btn-primary { background: var(--gold); color: var(--dark); }
+.btn-primary:hover { background: var(--gold-light); }
+.btn-secondary {
+  background: var(--white); color: var(--text);
+  border: 1.5px solid rgba(139,26,58,0.12);
+}
+.btn-secondary:hover { border-color: var(--burgundy); }
+.btn-danger { background: var(--danger); color: white; }
+.btn-sm { padding: 6px 12px; font-size: 12px; border-radius: 8px; }
+
+/* ── CARDS GRID ── */
+.stat-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px; margin-bottom: 28px;
+}
+.stat-card {
+  background: var(--white);
+  border: 1px solid rgba(139,26,58,0.07);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+}
+.stat-card .label {
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.stat-card .value {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px; font-weight: 700;
+  color: var(--dark);
+}
+.stat-card .sub {
+  font-size: 11px; color: var(--muted); margin-top: 4px;
+}
+
+/* ── TABLE ── */
+.table-wrap {
+  background: var(--white);
+  border: 1px solid rgba(139,26,58,0.07);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.table-toolbar {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px;
+  border-bottom: 1px solid rgba(139,26,58,0.06);
+  flex-wrap: wrap; gap: 10px;
+}
+.table-toolbar .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filter-select, .filter-input {
+  padding: 8px 12px; border-radius: 8px;
+  border: 1.5px solid rgba(139,26,58,0.1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px; color: var(--text);
+  background: var(--cream);
+  outline: none;
+}
+.filter-select:focus, .filter-input:focus {
+  border-color: var(--gold);
+}
+table {
+  width: 100%; border-collapse: collapse;
+}
+th {
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted);
+  background: var(--cream);
+  border-bottom: 1px solid rgba(139,26,58,0.06);
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+th:hover { color: var(--burgundy); }
+td {
+  padding: 12px 16px;
+  font-size: 13px;
+  border-bottom: 1px solid rgba(139,26,58,0.04);
+  white-space: nowrap;
+}
+tr:hover { background: rgba(253,248,244,0.5); }
+tr.clickable { cursor: pointer; }
+
+/* ── BADGES ── */
+.badge {
+  display: inline-block;
+  padding: 3px 10px; border-radius: 100px;
+  font-size: 11px; font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.badge-new { background: #E8F4FD; color: #2980B9; }
+.badge-confirmed { background: #E8F8F5; color: #1ABC9C; }
+.badge-prepared { background: #FEF5E7; color: #E67E22; }
+.badge-outfordelivery { background: #F5EEF8; color: #8E44AD; }
+.badge-delivered { background: #E9F7EF; color: var(--success); }
+.badge-cancelled { background: #FDEDEC; color: var(--danger); }
+.badge-pending { background: #FEF5E7; color: #E67E22; }
+.badge-done { background: #E9F7EF; color: var(--success); }
+.badge-converted { background: #E8F4FD; color: #2980B9; }
+.badge-skipped { background: #F2F3F4; color: #7F8C8D; }
+.badge-notdue { background: #F2F3F4; color: #95A5A6; }
+.badge-notscheduled { background: #F2F3F4; color: #95A5A6; }
+.badge-scheduled { background: #E8F4FD; color: #2980B9; }
+.badge-failed { background: #FDEDEC; color: var(--danger); }
+
+/* ── TAB PANELS ── */
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+
+/* ── MODAL ── */
+.modal-overlay {
+  display: none;
+  position: fixed; inset: 0;
+  background: rgba(61,10,30,0.5);
+  backdrop-filter: blur(4px);
+  z-index: 200;
+  align-items: center; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--white);
+  border-radius: 16px;
+  width: 90%; max-width: 640px;
+  max-height: 85vh; overflow-y: auto;
+  padding: 28px 32px;
+  box-shadow: 0 24px 60px rgba(0,0,0,0.2);
+}
+.modal h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 22px; color: var(--dark);
+  margin-bottom: 20px;
+}
+.modal-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 14px; margin-bottom: 20px;
+}
+.modal-field { display: flex; flex-direction: column; gap: 4px; }
+.modal-field.full { grid-column: 1 / -1; }
+.modal-field label {
+  font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--muted);
+}
+.modal-field input, .modal-field select, .modal-field textarea {
+  padding: 10px 14px; border-radius: 8px;
+  border: 1.5px solid rgba(139,26,58,0.1);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px; color: var(--text);
+  background: var(--cream);
+  outline: none;
+  width: 100%;
+}
+.modal-field textarea { min-height: 80px; resize: vertical; }
+.modal-field input:focus, .modal-field select:focus, .modal-field textarea:focus {
+  border-color: var(--gold);
+}
+.modal-actions {
+  display: flex; justify-content: flex-end; gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(139,26,58,0.06);
+}
+
+/* ── CAMPAIGN CHARTS ── */
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 18px; margin-bottom: 28px;
+}
+.chart-card {
+  background: var(--white);
+  border: 1px solid rgba(139,26,58,0.07);
+  border-radius: var(--radius);
+  padding: 20px 24px;
+}
+.chart-card h4 {
+  font-size: 13px; font-weight: 600;
+  color: var(--dark); margin-bottom: 16px;
+}
+.bar-chart { display: flex; flex-direction: column; gap: 10px; }
+.bar-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.bar-label {
+  width: 90px; font-size: 12px; font-weight: 500;
+  color: var(--text); text-align: right; flex-shrink: 0;
+}
+.bar-track {
+  flex: 1; height: 24px; background: var(--cream);
+  border-radius: 6px; overflow: hidden; position: relative;
+}
+.bar-fill {
+  height: 100%; border-radius: 6px;
+  background: linear-gradient(90deg, var(--burgundy), var(--gold));
+  transition: width 0.6s ease;
+  min-width: 2px;
+}
+.bar-value {
+  width: 70px; font-size: 12px; font-weight: 600;
+  color: var(--dark); text-align: left; flex-shrink: 0;
+}
+
+/* ── PAGINATION ── */
+.pagination {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 20px;
+  border-top: 1px solid rgba(139,26,58,0.06);
+}
+.pagination .info { font-size: 12px; color: var(--muted); }
+.pagination .pages { display: flex; gap: 4px; }
+.pagination .pages button {
+  width: 32px; height: 32px; border-radius: 8px;
+  border: 1px solid rgba(139,26,58,0.1);
+  background: var(--white); color: var(--text);
+  font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all 0.2s;
+}
+.pagination .pages button.active {
+  background: var(--gold); color: var(--dark);
+  border-color: var(--gold);
+}
+
+/* ── LOADING ── */
+.loading {
+  text-align: center; padding: 40px;
+  color: var(--muted); font-size: 14px;
+}
+.spinner {
+  display: inline-block;
+  width: 24px; height: 24px;
+  border: 3px solid var(--cream-dark);
+  border-top-color: var(--gold);
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .sidebar { transform: translateX(-100%); }
+  .sidebar.open { transform: translateX(0); }
+  .main { margin-left: 0; padding: 20px 16px; }
+  .modal-grid { grid-template-columns: 1fr; }
+  .table-wrap { overflow-x: auto; }
+}
+
+/* ── TOAST ── */
+.admin-toast {
+  position: fixed; bottom: 24px; right: 24px;
+  background: var(--success); color: white;
+  padding: 12px 24px; border-radius: 10px;
+  font-size: 13px; font-weight: 500;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  transform: translateY(80px);
+  opacity: 0; transition: all 0.3s;
+  z-index: 300;
+}
+.admin-toast.show { transform: translateY(0); opacity: 1; }
+.admin-toast.error { background: var(--danger); }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <a href="/admin" class="sidebar-brand">
+    <div>
+      <h1>QuBase</h1>
+      <small>Admin V1</small>
+    </div>
+  </a>
+  <nav class="sidebar-nav">
+    <a href="#" class="active" data-tab="orders" onclick="switchTab('orders')">
+      <span class="icon">🛒</span> Orders
+    </a>
+    <a href="#" data-tab="campaign" onclick="switchTab('campaign')">
+      <span class="icon">📊</span> Campaign Dashboard
+    </a>
+    <a href="#" data-tab="followups" onclick="switchTab('followups')">
+      <span class="icon">📞</span> Follow-ups
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <a href="/" target="_blank">🌐 View Landing Page</a>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB: ORDERS -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div id="tab-orders" class="tab-panel active">
+  <div class="top-bar">
+    <h2>Orders</h2>
+    <div class="top-bar-actions">
+      <button class="btn btn-secondary" onclick="exportCSV()">📥 Export CSV</button>
+      <button class="btn btn-primary" onclick="openNewOrderModal()">+ New Order</button>
+    </div>
+  </div>
+
+  <div class="stat-cards" id="orders-stats">
+    <div class="stat-card"><div class="label">Total Orders</div><div class="value" id="stat-total">—</div></div>
+    <div class="stat-card"><div class="label">Active Orders</div><div class="value" id="stat-active">—</div></div>
+    <div class="stat-card"><div class="label">Out for Delivery</div><div class="value" id="stat-ofd">—</div></div>
+    <div class="stat-card"><div class="label">Follow-ups Pending</div><div class="value" id="stat-followups">—</div></div>
+    <div class="stat-card"><div class="label">Total Revenue</div><div class="value" id="stat-revenue">—</div><div class="sub">ETB</div></div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <div class="filters">
+        <input type="text" class="filter-input" id="filter-search" placeholder="Search name or phone..." oninput="applyFilters()">
+        <select class="filter-select" id="filter-status" onchange="applyFilters()">
+          <option value="">All Statuses</option>
+          <option>New</option><option>Confirmed</option><option>Prepared</option>
+          <option>Out for Delivery</option><option>Delivered</option><option>Cancelled</option>
+        </select>
+        <select class="filter-select" id="filter-channel" onchange="applyFilters()">
+          <option value="">All Channels</option>
+          <option>TikTok</option><option>Instagram</option><option>Telegram</option>
+          <option>WhatsApp</option><option>Phone Call</option><option>Bazaar</option>
+          <option>Shelf</option><option>Unknown</option>
+        </select>
+      </div>
+      <div class="info" id="orders-count-label">Loading...</div>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th onclick="sortOrders('order_id')">Order ID</th>
+            <th onclick="sortOrders('customer_name')">Customer</th>
+            <th onclick="sortOrders('phone')">Phone</th>
+            <th onclick="sortOrders('channel')">Channel</th>
+            <th onclick="sortOrders('quantity')">Qty</th>
+            <th onclick="sortOrders('total_price_etb')">Total</th>
+            <th onclick="sortOrders('delivery_area')">Delivery Area</th>
+            <th onclick="sortOrders('order_status')">Status</th>
+            <th onclick="sortOrders('delivery_status')">Delivery</th>
+            <th onclick="sortOrders('followup_status')">Follow-up</th>
+            <th onclick="sortOrders('order_date')">Date</th>
+          </tr>
+        </thead>
+        <tbody id="orders-tbody">
+          <tr><td colspan="11" class="loading"><div class="spinner"></div> Loading orders...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination" id="orders-pagination"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB: CAMPAIGN DASHBOARD -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div id="tab-campaign" class="tab-panel">
+  <div class="top-bar">
+    <h2>Campaign Dashboard</h2>
+    <div class="top-bar-actions">
+      <button class="btn btn-secondary" onclick="loadCampaignData()">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <div class="chart-grid" id="campaign-charts">
+    <div class="chart-card">
+      <h4>Orders by Channel</h4>
+      <div class="bar-chart" id="chart-orders-by-channel"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Revenue by Channel (ETB)</h4>
+      <div class="bar-chart" id="chart-revenue-by-channel"></div>
+    </div>
+    <div class="chart-card">
+      <h4>Avg Order Value by Channel (ETB)</h4>
+      <div class="bar-chart" id="chart-aov-by-channel"></div>
+    </div>
+    <div class="chart-card">
+      <h4>First-time vs Repeat by Channel</h4>
+      <div class="bar-chart" id="chart-ftv-by-channel"></div>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div class="table-toolbar">
+      <h4 style="font-size:14px;font-weight:600;color:var(--dark)">Channel Summary</h4>
+    </div>
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Channel</th>
+            <th>Total Orders</th>
+            <th>Revenue (ETB)</th>
+            <th>Avg Order Value</th>
+            <th>First-time</th>
+            <th>Repeat</th>
+            <th>Last Order</th>
+          </tr>
+        </thead>
+        <tbody id="campaign-tbody">
+          <tr><td colspan="7" class="loading"><div class="spinner"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- TAB: FOLLOW-UPS -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div id="tab-followups" class="tab-panel">
+  <div class="top-bar">
+    <h2>Follow-ups</h2>
+    <div class="top-bar-actions">
+      <select class="filter-select" id="followup-filter-status" onchange="loadFollowups()">
+        <option value="">All Statuses</option>
+        <option>Pending</option><option>Done</option><option>Converted</option><option>Skipped</option><option>Not Due</option>
+      </select>
+      <button class="btn btn-secondary" onclick="loadFollowups()">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <div class="table-wrap">
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>Customer</th>
+            <th>Phone</th>
+            <th>Channel</th>
+            <th>Order Date</th>
+            <th>Days Since</th>
+            <th>Priority</th>
+            <th>Status</th>
+            <th>What They Said</th>
+            <th>Reorder</th>
+            <th>Action Taken</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="followups-tbody">
+          <tr><td colspan="12" class="loading"><div class="spinner"></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+</div> <!-- /main -->
+
+<!-- ════════════════════════════════════════════════════════════ -->
+<!-- ORDER DETAIL / EDIT MODAL -->
+<!-- ════════════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal">
+    <h3 id="modal-title">Order Details</h3>
+    <div class="modal-grid" id="modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-primary" id="modal-save-btn" onclick="saveOrder()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOLLOWUP EDIT MODAL -->
+<div class="modal-overlay" id="followup-modal">
+  <div class="modal">
+    <h3>Edit Follow-up</h3>
+    <div class="modal-grid" id="followup-modal-body"></div>
+    <div class="modal-actions">
+      <button class="btn btn-secondary" onclick="closeFollowupModal()">Cancel</button>
+      <button class="btn btn-primary" onclick="saveFollowup()">Save</button>
+    </div>
+  </div>
+</div>
+
+<div class="admin-toast" id="admin-toast"></div>
+
+<script>
+// ════════════════════════════════════════════════════════════
+// SUPABASE INIT
+// ════════════════════════════════════════════════════════════
+let SUPABASE_URL = '__SUPABASE_URL__';
+let SUPABASE_ANON_KEY = '__SUPABASE_ANON_KEY__';
+let sb = null;
+
+async function initSupabase() {
+  if (SUPABASE_URL.startsWith('__')) {
+    try {
+      const res = await fetch('/api/config');
+      const cfg = await res.json();
+      SUPABASE_URL = cfg.supabaseUrl;
+      SUPABASE_ANON_KEY = cfg.supabaseAnonKey;
+    } catch (e) {
+      console.error('Failed to load config:', e);
+    }
+  }
+  sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+}
+
+// ════════════════════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════════════════════
+let allOrders = [];
+let filteredOrders = [];
+let currentPage = 1;
+const PAGE_SIZE = 25;
+let sortField = 'created_at';
+let sortDir = 'desc';
+let editingOrderId = null;
+let editingFollowupId = null;
+
+// ════════════════════════════════════════════════════════════
+// TAB SWITCHING
+// ════════════════════════════════════════════════════════════
+function switchTab(tab) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  document.querySelectorAll('.sidebar-nav a').forEach(a => {
+    a.classList.toggle('active', a.dataset.tab === tab);
+  });
+
+  if (tab === 'orders') loadOrders();
+  if (tab === 'campaign') loadCampaignData();
+  if (tab === 'followups') loadFollowups();
+  return false;
+}
+
+// ════════════════════════════════════════════════════════════
+// ORDERS — LOAD
+// ════════════════════════════════════════════════════════════
+async function loadOrders() {
+  const { data, error } = await sb
+    .from('orders')
+    .select('*')
+    .order(sortField, { ascending: sortDir === 'asc' })
+    .limit(5000);
+
+  if (error) {
+    showAdminToast('Failed to load orders: ' + error.message, true);
+    return;
+  }
+
+  allOrders = data || [];
+  applyFilters();
+  updateStats();
+}
+
+function updateStats() {
+  const total = allOrders.length;
+  const active = allOrders.filter(o =>
+    ['New', 'Confirmed', 'Prepared', 'Out for Delivery'].includes(o.order_status)
+  ).length;
+  const ofd = allOrders.filter(o => o.delivery_status === 'Out for Delivery').length;
+  const fu = allOrders.filter(o => o.followup_status === 'Pending').length;
+  const revenue = allOrders.reduce((s, o) => s + (parseFloat(o.total_price_etb) || 0), 0);
+
+  document.getElementById('stat-total').textContent = total.toLocaleString();
+  document.getElementById('stat-active').textContent = active.toLocaleString();
+  document.getElementById('stat-ofd').textContent = ofd.toLocaleString();
+  document.getElementById('stat-followups').textContent = fu.toLocaleString();
+  document.getElementById('stat-revenue').textContent = Math.round(revenue).toLocaleString();
+}
+
+function applyFilters() {
+  const search = (document.getElementById('filter-search').value || '').toLowerCase();
+  const status = document.getElementById('filter-status').value;
+  const channel = document.getElementById('filter-channel').value;
+
+  filteredOrders = allOrders.filter(o => {
+    if (search && !(
+      (o.customer_name || '').toLowerCase().includes(search) ||
+      (o.phone || '').toLowerCase().includes(search) ||
+      (o.order_id || '').toLowerCase().includes(search)
+    )) return false;
+    if (status && o.order_status !== status) return false;
+    if (channel && o.channel !== channel) return false;
+    return true;
+  });
+
+  currentPage = 1;
+  renderOrdersTable();
+}
+
+function sortOrders(field) {
+  if (sortField === field) {
+    sortDir = sortDir === 'asc' ? 'desc' : 'asc';
+  } else {
+    sortField = field;
+    sortDir = 'asc';
+  }
+  filteredOrders.sort((a, b) => {
+    let va = a[field], vb = b[field];
+    if (va == null) va = '';
+    if (vb == null) vb = '';
+    if (typeof va === 'number' && typeof vb === 'number') {
+      return sortDir === 'asc' ? va - vb : vb - va;
+    }
+    return sortDir === 'asc'
+      ? String(va).localeCompare(String(vb))
+      : String(vb).localeCompare(String(va));
+  });
+  renderOrdersTable();
+}
+
+function renderOrdersTable() {
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const page = filteredOrders.slice(start, start + PAGE_SIZE);
+  const tbody = document.getElementById('orders-tbody');
+
+  document.getElementById('orders-count-label').textContent =
+    `${filteredOrders.length} order${filteredOrders.length !== 1 ? 's' : ''} found`;
+
+  if (!page.length) {
+    tbody.innerHTML = '<tr><td colspan="11" style="text-align:center;padding:32px;color:var(--muted)">No orders found</td></tr>';
+    document.getElementById('orders-pagination').innerHTML = '';
+    return;
+  }
+
+  tbody.innerHTML = page.map(o => `
+    <tr class="clickable" onclick="openOrderModal('${o.order_id}')">
+      <td><strong>${esc(o.order_id)}</strong></td>
+      <td>${esc(o.customer_name)}</td>
+      <td>${esc(o.phone || '—')}</td>
+      <td>${esc(o.channel || '—')}</td>
+      <td>${o.quantity || 1}</td>
+      <td>${o.total_price_etb ? 'ETB ' + Number(o.total_price_etb).toLocaleString() : '—'}</td>
+      <td>${esc(o.delivery_area || '—')}</td>
+      <td>${statusBadge(o.order_status)}</td>
+      <td>${statusBadge(o.delivery_status)}</td>
+      <td>${statusBadge(o.followup_status)}</td>
+      <td>${o.order_date || '—'}</td>
+    </tr>
+  `).join('');
+
+  renderPagination();
+}
+
+function renderPagination() {
+  const totalPages = Math.ceil(filteredOrders.length / PAGE_SIZE);
+  const pag = document.getElementById('orders-pagination');
+  if (totalPages <= 1) { pag.innerHTML = ''; return; }
+
+  let html = `<div class="info">Page ${currentPage} of ${totalPages}</div><div class="pages">`;
+  for (let i = 1; i <= totalPages; i++) {
+    if (totalPages > 10 && i > 3 && i < totalPages - 2 && Math.abs(i - currentPage) > 1) {
+      if (i === 4 || i === totalPages - 3) html += '<button disabled>…</button>';
+      continue;
+    }
+    html += `<button class="${i === currentPage ? 'active' : ''}" onclick="goToPage(${i})">${i}</button>`;
+  }
+  html += '</div>';
+  pag.innerHTML = html;
+}
+
+function goToPage(p) {
+  currentPage = p;
+  renderOrdersTable();
+  document.querySelector('.table-wrap').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ════════════════════════════════════════════════════════════
+// ORDERS — MODAL (VIEW/EDIT/NEW)
+// ════════════════════════════════════════════════════════════
+function openOrderModal(orderId) {
+  const order = allOrders.find(o => o.order_id === orderId);
+  if (!order) return;
+  editingOrderId = orderId;
+  document.getElementById('modal-title').textContent = `Order ${orderId}`;
+  document.getElementById('modal-save-btn').textContent = 'Save Changes';
+  renderOrderForm(order);
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function openNewOrderModal() {
+  editingOrderId = null;
+  document.getElementById('modal-title').textContent = 'New Order';
+  document.getElementById('modal-save-btn').textContent = 'Create Order';
+  renderOrderForm({});
+  document.getElementById('order-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('order-modal').classList.remove('open');
+  editingOrderId = null;
+}
+
+function renderOrderForm(o) {
+  const fields = [
+    { key: 'customer_name', label: 'Customer Name', type: 'text', required: true },
+    { key: 'phone', label: 'Phone', type: 'tel' },
+    { key: 'customer_category', label: 'Category', type: 'select', options: ['FFF','Stranger','Partner','B2B'] },
+    { key: 'channel', label: 'Channel', type: 'select', options: ['TikTok','Instagram','Telegram','WhatsApp','Phone Call','Bazaar','Shelf','Unknown'] },
+    { key: 'channel_detail', label: 'Channel Detail', type: 'text' },
+    { key: 'order_origin', label: 'Origin', type: 'select', options: ['First-time','Follow-up','Referral'] },
+    { key: 'repeat_customer', label: 'Repeat Customer', type: 'select', options: ['false','true'] },
+    { key: 'pack_size_g', label: 'Pack Size (g)', type: 'number' },
+    { key: 'quantity', label: 'Quantity', type: 'number' },
+    { key: 'unit_price_etb', label: 'Unit Price (ETB)', type: 'number' },
+    { key: 'discount_pct', label: 'Discount %', type: 'number' },
+    { key: 'total_price_etb', label: 'Total Price (ETB)', type: 'number' },
+    { key: 'customer_paid_etb', label: 'Customer Paid (ETB)', type: 'number' },
+    { key: 'payment_status', label: 'Payment Status', type: 'text' },
+    { key: 'payment_method', label: 'Payment Method', type: 'text' },
+    { key: 'delivery_area', label: 'Delivery Area', type: 'text' },
+    { key: 'delivery_distance_km', label: 'Distance (km)', type: 'number' },
+    { key: 'delivery_cost_etb', label: 'Delivery Cost (ETB)', type: 'number' },
+    { key: 'order_date', label: 'Order Date', type: 'date' },
+    { key: 'delivery_date', label: 'Delivery Date', type: 'date' },
+    { key: 'order_status', label: 'Order Status', type: 'select', options: ['New','Confirmed','Prepared','Out for Delivery','Delivered','Cancelled'] },
+    { key: 'delivery_status', label: 'Delivery Status', type: 'select', options: ['Not Scheduled','Scheduled','Out for Delivery','Delivered','Failed'] },
+    { key: 'followup_status', label: 'Follow-up Status', type: 'select', options: ['Not Due','Pending','Done','Converted','Skipped'] },
+    { key: 'batch_reference', label: 'Batch Reference', type: 'text' },
+    { key: 'sprint', label: 'Sprint', type: 'text' },
+    { key: 'week_number', label: 'Week', type: 'number' },
+    { key: 'notes', label: 'Notes', type: 'textarea', full: true },
+  ];
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = fields.map(f => {
+    const val = o[f.key] ?? '';
+    const cls = f.full ? 'modal-field full' : 'modal-field';
+    if (f.type === 'select') {
+      const opts = f.options.map(opt => `<option value="${opt}" ${String(val) === String(opt) ? 'selected' : ''}>${opt}</option>`).join('');
+      return `<div class="${cls}"><label>${f.label}</label><select id="mf-${f.key}">${opts}</select></div>`;
+    }
+    if (f.type === 'textarea') {
+      return `<div class="${cls}"><label>${f.label}</label><textarea id="mf-${f.key}">${esc(val)}</textarea></div>`;
+    }
+    return `<div class="${cls}"><label>${f.label}</label><input type="${f.type}" id="mf-${f.key}" value="${esc(val)}" ${f.required ? 'required' : ''}></div>`;
+  }).join('');
+}
+
+async function saveOrder() {
+  const getValue = (key) => {
+    const el = document.getElementById('mf-' + key);
+    return el ? el.value : null;
+  };
+
+  const row = {
+    customer_name: getValue('customer_name'),
+    phone: getValue('phone'),
+    customer_category: getValue('customer_category'),
+    channel: getValue('channel'),
+    channel_detail: getValue('channel_detail'),
+    order_origin: getValue('order_origin'),
+    repeat_customer: getValue('repeat_customer') === 'true',
+    pack_size_g: parseFloat(getValue('pack_size_g')) || null,
+    quantity: parseInt(getValue('quantity')) || 1,
+    unit_price_etb: parseFloat(getValue('unit_price_etb')) || null,
+    discount_pct: parseFloat(getValue('discount_pct')) || 0,
+    total_price_etb: parseFloat(getValue('total_price_etb')) || null,
+    customer_paid_etb: parseFloat(getValue('customer_paid_etb')) || null,
+    payment_status: getValue('payment_status') || 'Pending',
+    payment_method: getValue('payment_method') || 'Cash',
+    delivery_area: getValue('delivery_area'),
+    delivery_distance_km: parseFloat(getValue('delivery_distance_km')) || null,
+    delivery_cost_etb: parseFloat(getValue('delivery_cost_etb')) || 0,
+    order_date: getValue('order_date') || null,
+    delivery_date: getValue('delivery_date') || null,
+    order_status: getValue('order_status'),
+    delivery_status: getValue('delivery_status'),
+    followup_status: getValue('followup_status'),
+    batch_reference: getValue('batch_reference'),
+    sprint: getValue('sprint'),
+    week_number: parseInt(getValue('week_number')) || null,
+    notes: getValue('notes'),
+  };
+
+  if (!row.customer_name) {
+    showAdminToast('Customer name is required', true);
+    return;
+  }
+
+  if (row.unit_price_etb && row.quantity && !row.total_price_etb) {
+    row.total_price_etb = row.unit_price_etb * row.quantity * (1 - (row.discount_pct || 0) / 100);
+  }
+  if (row.pack_size_g && row.quantity) {
+    row.total_weight_kg = (row.pack_size_g * row.quantity) / 1000;
+  }
+  row.gross_revenue_etb = row.total_price_etb;
+
+  try {
+    if (editingOrderId) {
+      const { error } = await sb
+        .from('orders')
+        .update(row)
+        .eq('order_id', editingOrderId);
+      if (error) throw error;
+      showAdminToast('Order updated');
+    } else {
+      row.order_date = row.order_date || new Date().toISOString().split('T')[0];
+      const { error } = await sb
+        .from('orders')
+        .insert([row]);
+      if (error) throw error;
+      showAdminToast('Order created');
+    }
+    closeModal();
+    loadOrders();
+  } catch (e) {
+    showAdminToast('Save failed: ' + e.message, true);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// CAMPAIGN DASHBOARD
+// ════════════════════════════════════════════════════════════
+async function loadCampaignData() {
+  const { data, error } = await sb.from('campaign_stats').select('*');
+  if (error) {
+    showAdminToast('Failed to load campaign data: ' + error.message, true);
+    return;
+  }
+
+  const stats = data || [];
+  renderCampaignTable(stats);
+  renderBarChart('chart-orders-by-channel', stats, 'channel', 'total_orders', '');
+  renderBarChart('chart-revenue-by-channel', stats, 'channel', 'total_revenue', 'ETB ');
+  renderBarChart('chart-aov-by-channel', stats, 'channel', 'avg_order_value', 'ETB ');
+  renderFTVChart('chart-ftv-by-channel', stats);
+}
+
+function renderCampaignTable(stats) {
+  const tbody = document.getElementById('campaign-tbody');
+  if (!stats.length) {
+    tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--muted)">No data yet</td></tr>';
+    return;
+  }
+  tbody.innerHTML = stats.map(s => `
+    <tr>
+      <td><strong>${esc(s.channel)}</strong></td>
+      <td>${s.total_orders}</td>
+      <td>ETB ${Number(s.total_revenue || 0).toLocaleString()}</td>
+      <td>ETB ${Number(s.avg_order_value || 0).toLocaleString()}</td>
+      <td>${s.first_time_orders || 0}</td>
+      <td>${s.repeat_orders || 0}</td>
+      <td>${s.last_order_at ? new Date(s.last_order_at).toLocaleDateString() : '—'}</td>
+    </tr>
+  `).join('');
+}
+
+function renderBarChart(containerId, stats, labelKey, valueKey, prefix) {
+  const container = document.getElementById(containerId);
+  if (!stats.length) { container.innerHTML = '<div style="color:var(--muted);font-size:13px">No data</div>'; return; }
+  const max = Math.max(...stats.map(s => Number(s[valueKey]) || 0), 1);
+  container.innerHTML = stats.map(s => {
+    const val = Number(s[valueKey]) || 0;
+    const pct = (val / max * 100).toFixed(1);
+    return `
+      <div class="bar-row">
+        <div class="bar-label">${esc(s[labelKey])}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${pct}%"></div></div>
+        <div class="bar-value">${prefix}${Math.round(val).toLocaleString()}</div>
+      </div>`;
+  }).join('');
+}
+
+function renderFTVChart(containerId, stats) {
+  const container = document.getElementById(containerId);
+  if (!stats.length) { container.innerHTML = '<div style="color:var(--muted);font-size:13px">No data</div>'; return; }
+  const max = Math.max(...stats.map(s => (s.first_time_orders || 0) + (s.repeat_orders || 0)), 1);
+  container.innerHTML = stats.map(s => {
+    const ft = s.first_time_orders || 0;
+    const rp = s.repeat_orders || 0;
+    const total = ft + rp;
+    const ftPct = (ft / max * 100).toFixed(1);
+    const rpPct = (rp / max * 100).toFixed(1);
+    return `
+      <div class="bar-row">
+        <div class="bar-label">${esc(s.channel)}</div>
+        <div class="bar-track" style="display:flex;gap:2px">
+          <div class="bar-fill" style="width:${ftPct}%;background:var(--burgundy);border-radius:6px 0 0 6px"></div>
+          <div class="bar-fill" style="width:${rpPct}%;background:var(--gold);border-radius:0 6px 6px 0"></div>
+        </div>
+        <div class="bar-value" style="width:90px">${ft} / ${rp}</div>
+      </div>`;
+  }).join('') + '<div style="display:flex;gap:16px;margin-top:10px;font-size:11px;color:var(--muted)"><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:var(--burgundy);border-radius:3px;display:inline-block"></span>First-time</span><span style="display:flex;align-items:center;gap:4px"><span style="width:10px;height:10px;background:var(--gold);border-radius:3px;display:inline-block"></span>Repeat</span></div>';
+}
+
+// ════════════════════════════════════════════════════════════
+// FOLLOW-UPS
+// ════════════════════════════════════════════════════════════
+async function loadFollowups() {
+  const statusFilter = document.getElementById('followup-filter-status').value;
+
+  let query = sb.from('followups').select('*').order('created_at', { ascending: false }).limit(1000);
+  if (statusFilter) {
+    query = query.eq('followup_status', statusFilter);
+  }
+
+  const { data, error } = await query;
+  if (error) {
+    showAdminToast('Failed to load follow-ups: ' + error.message, true);
+    return;
+  }
+
+  const followups = data || [];
+  const tbody = document.getElementById('followups-tbody');
+
+  if (!followups.length) {
+    tbody.innerHTML = '<tr><td colspan="12" style="text-align:center;padding:32px;color:var(--muted)">No follow-ups found</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = followups.map(f => {
+    const daysSince = f.days_since_order ?? (f.order_date ? Math.floor((Date.now() - new Date(f.order_date).getTime()) / 86400000) : '—');
+    return `
+    <tr>
+      <td><strong>${esc(f.order_id || '—')}</strong></td>
+      <td>${esc(f.customer_name || '—')}</td>
+      <td>${esc(f.phone || '—')}</td>
+      <td>${esc(f.channel || '—')}</td>
+      <td>${f.order_date || '—'}</td>
+      <td>${daysSince}</td>
+      <td>${esc(f.priority || '—')}</td>
+      <td>${statusBadge(f.followup_status)}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(f.what_they_said || '—')}</td>
+      <td>${f.reorder ? '✅' : '—'}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">${esc(f.action_taken || '—')}</td>
+      <td><button class="btn btn-sm btn-secondary" onclick="openFollowupModal(${f.id})">Edit</button></td>
+    </tr>`;
+  }).join('');
+}
+
+function openFollowupModal(id) {
+  editingFollowupId = id;
+  const body = document.getElementById('followup-modal-body');
+  body.innerHTML = `
+    <div class="modal-field">
+      <label>Status</label>
+      <select id="fu-status">
+        <option>Not Due</option><option>Pending</option><option>Done</option><option>Converted</option><option>Skipped</option>
+      </select>
+    </div>
+    <div class="modal-field">
+      <label>Priority</label>
+      <select id="fu-priority">
+        <option>Low</option><option>Normal</option><option>High</option><option>Urgent</option>
+      </select>
+    </div>
+    <div class="modal-field full">
+      <label>What They Said</label>
+      <textarea id="fu-said"></textarea>
+    </div>
+    <div class="modal-field">
+      <label>Reorder</label>
+      <select id="fu-reorder"><option value="false">No</option><option value="true">Yes</option></select>
+    </div>
+    <div class="modal-field full">
+      <label>Action Taken</label>
+      <textarea id="fu-action"></textarea>
+    </div>
+  `;
+  document.getElementById('followup-modal').classList.add('open');
+}
+
+function closeFollowupModal() {
+  document.getElementById('followup-modal').classList.remove('open');
+  editingFollowupId = null;
+}
+
+async function saveFollowup() {
+  if (!editingFollowupId) return;
+
+  const row = {
+    followup_status: document.getElementById('fu-status').value,
+    priority: document.getElementById('fu-priority').value,
+    what_they_said: document.getElementById('fu-said').value,
+    reorder: document.getElementById('fu-reorder').value === 'true',
+    action_taken: document.getElementById('fu-action').value,
+  };
+
+  try {
+    const { error } = await sb.from('followups').update(row).eq('id', editingFollowupId);
+    if (error) throw error;
+    showAdminToast('Follow-up updated');
+    closeFollowupModal();
+    loadFollowups();
+  } catch (e) {
+    showAdminToast('Save failed: ' + e.message, true);
+  }
+}
+
+// ════════════════════════════════════════════════════════════
+// CSV EXPORT
+// ════════════════════════════════════════════════════════════
+function exportCSV() {
+  if (!filteredOrders.length) {
+    showAdminToast('No orders to export', true);
+    return;
+  }
+
+  const cols = [
+    'order_id','order_date','customer_name','phone','customer_category',
+    'channel','channel_detail','order_origin','repeat_customer',
+    'pack_size_g','quantity','total_weight_kg','unit_price_etb',
+    'discount_pct','gross_revenue_etb','total_price_etb','customer_paid_etb',
+    'payment_status','payment_method','delivery_area','delivery_distance_km',
+    'delivery_cost_etb','delivery_date','delivery_status','on_time',
+    'days_to_delivery','order_status','followup_status','batch_reference',
+    'sprint','week_number','notes'
+  ];
+
+  let csv = cols.join(',') + '\n';
+  filteredOrders.forEach(o => {
+    csv += cols.map(c => {
+      let v = o[c] ?? '';
+      v = String(v).replace(/"/g, '""');
+      return `"${v}"`;
+    }).join(',') + '\n';
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `qubase-orders-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showAdminToast(`Exported ${filteredOrders.length} orders`);
+}
+
+// ════════════════════════════════════════════════════════════
+// HELPERS
+// ════════════════════════════════════════════════════════════
+function esc(s) {
+  if (s == null) return '';
+  const d = document.createElement('div');
+  d.textContent = String(s);
+  return d.innerHTML;
+}
+
+function statusBadge(status) {
+  if (!status) return '<span class="badge badge-notdue">—</span>';
+  const cls = status.toLowerCase().replace(/\s+/g, '').replace(/-/g, '');
+  return `<span class="badge badge-${cls}">${esc(status)}</span>`;
+}
+
+function showAdminToast(msg, isError) {
+  const t = document.getElementById('admin-toast');
+  t.textContent = msg;
+  t.className = 'admin-toast show' + (isError ? ' error' : '');
+  setTimeout(() => t.className = 'admin-toast', 3000);
+}
+
+// ════════════════════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════════════════════
+document.addEventListener('DOMContentLoaded', async () => {
+  await initSupabase();
+  loadOrders();
+});
+</script>
+</body>
+</html>
